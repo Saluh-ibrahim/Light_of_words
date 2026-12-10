@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<title>بحر الحروف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root,.pal-ivory{--bg:#f6f1e3;--bg2:#e9e2cf;--card:#ffffff;--ink:#173a36;--mu:#6b7f7a;--acc:#2a9d8f;--gold:#e9c46a;--line:#17363818;--sh:0 10px 26px -16px #17363880;--cell:#f9f6ee;--cellink:#173a36}
+.pal-night{--bg:#0c1f1e;--bg2:#143331;--card:#15302e;--ink:#f3efe2;--mu:#a9c4bd;--acc:#42e0b4;--gold:#f4d58d;--line:#ffffff1f;--sh:0 12px 28px -14px #000;--cell:#f3efe2;--cellink:#143331}
+.pal-plum{--bg:#1d1330;--bg2:#2c1d4a;--card:#2a1d45;--ink:#f5f0ff;--mu:#b9abd9;--acc:#b388ff;--gold:#ffd27a;--line:#ffffff1f;--sh:0 12px 28px -14px #000;--cell:#f5f0ff;--cellink:#2a1d45}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 50% -15%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));overflow:hidden;transition:background .4s}
+button,input{font-family:inherit}
+button{cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s;color:inherit}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+#app{height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px;flex:none}
+header[hidden]{display:none}
+#me{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--card);padding:0;overflow:hidden;box-shadow:var(--sh);flex:none}
+#me img,#me svg{width:100%;height:100%;display:block;object-fit:cover}
+.who{flex:1;min-width:0;display:flex;flex-direction:column}
+.who b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{color:var(--mu);font-size:12px;font-weight:700}
+.coins{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-weight:800;font-size:14px;box-shadow:var(--sh);white-space:nowrap}
+.view{display:none;flex:1;min-height:0;flex-direction:column;overflow:auto;padding:6px 16px 20px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:flex;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--sh)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:11px 16px;font-weight:800;font-size:15px;box-shadow:var(--sh)}
+.btn.gold{background:linear-gradient(160deg,#f6dc98,var(--gold));color:#173a36;border-color:transparent}
+.btn.big{padding:16px 44px;font-size:20px;border-radius:20px}
+.ico{display:inline-grid;place-items:center}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* start */
+#start{justify-content:center;align-items:center;text-align:center;gap:18px;padding:24px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#1b2a5a55,transparent 60%),linear-gradient(180deg,#02030b 0%,#060a1f 55%,#0a1230 100%);color:#f4f6ff}
+.logo{display:flex;gap:12px}
+.logo span{width:64px;height:64px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);display:grid;place-items:center;color:var(--acc);animation:fl 3.2s ease-in-out infinite}
+.logo span svg{width:36px;height:36px}
+.logo span:nth-child(2){animation-delay:-1s}.logo span:nth-child(3){animation-delay:-2s}.logo span:nth-child(4){animation-delay:-.5s}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.st-title{font-family:'Amiri',serif;font-size:50px;font-weight:700;line-height:1.2}
+.st-title span{color:var(--acc)}
+.st-sub{color:var(--mu);font-size:15px;line-height:1.9;max-width:320px;margin:0}
+.st-prog{color:var(--mu);font-size:14px;font-weight:700;margin:0}
+/* hub */
+.chap{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.chap.locked{opacity:.5;filter:grayscale(.6)}
+.ch-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ch-ico{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);display:grid;place-items:center;flex:none;padding:10px}
+.ch-txt{flex:1;min-width:0}
+.ch-txt b{display:block;font-size:17px}
+.ch-txt small{color:var(--mu);font-size:13px}
+.bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:99px;transition:width .6s}
+.rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.room{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:var(--cell);color:var(--cellink);font-weight:800;font-size:15px;display:grid;place-items:center;padding:0}
+.room.done{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc));color:#fff;border-color:transparent}
+.room.open{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.room.lock{opacity:.5}
+.room svg{width:16px;height:16px}
+.tabs{display:flex;justify-content:space-around;flex:none;margin:6px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:var(--sh)}
+.tabs[hidden]{display:none}
+.tabs button{flex:1;border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mu);font-size:12px;font-weight:800;border-radius:16px}
+.tabs button .ico{width:26px;height:26px}
+.tabs button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+/* room */
+.q-hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 12px}
+.q-ico{width:76px;height:76px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:var(--acc);display:grid;place-items:center;box-shadow:var(--sh);padding:14px}
+.q-name{font-size:13px;color:var(--mu);font-weight:700}
+.clue{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;font-size:20px;font-weight:800;line-height:1.7;box-shadow:var(--sh);min-height:76px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+#boxes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;direction:rtl;margin-bottom:14px}
+.bx{width:var(--bs,46px);height:var(--bs,46px);border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;font-family:'Amiri',serif;font-size:calc(var(--bs,46px)*.6);line-height:1;font-weight:700;color:var(--ink);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.bx.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.bx.hint{background:color-mix(in srgb,var(--gold) 25%,var(--card));border-color:var(--gold)}
+.bx.ok{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc));color:#fff;border-color:transparent}
+.bx.bad{animation:shake .4s;border-color:#e76f51;background:#fde3dc;color:#7a2a18}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.acts{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.kb{margin-top:auto;padding:6px 2px 4px;direction:ltr}
+.kb .row{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:5px}
+.kb button{height:46px;border:0;border-radius:11px;background:var(--cell);color:var(--cellink);font-family:'Amiri',serif;font-size:21px;font-weight:700;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 14%,transparent);padding:0}
+.kb button:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+.kb .del{width:100%;height:44px;margin-top:5px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;background:#f3e0d8;color:#8a3b25}
+/* shop / profile / settings */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.item .ico{width:40px;height:40px;color:var(--acc);flex:none}
+.item .tx{flex:1}
+.item .tx b{display:block;font-size:15px}
+.item .tx small{color:var(--mu);font-size:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;box-shadow:var(--sh)}
+.stat b{display:block;font-size:24px;color:var(--acc);font-family:'Amiri',serif}
+.stat small{color:var(--mu);font-size:12px;font-weight:700}
+.bigav{width:118px;height:118px;border-radius:50%;margin:8px auto;border:3px solid var(--gold);overflow:hidden;cursor:pointer;box-shadow:var(--sh);background:var(--card)}
+.bigav img,.bigav svg{width:100%;height:100%;display:block;object-fit:cover}
+.presets{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.presets button{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid transparent;overflow:hidden}
+.presets button.on{border-color:var(--gold);transform:scale(1.08)}
+.presets svg{width:100%;height:100%;display:block}
+input.nm{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;text-align:center}
+.pals{display:flex;gap:10px}
+.pals button{flex:1;padding:12px 6px;border-radius:16px;border:2px solid var(--line);font-weight:800;font-size:13px}
+.pals button.on{border-color:var(--acc)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.tog{width:52px;height:30px;border-radius:15px;border:0;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;padding:0;flex:none}
+.tog::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px #0005}
+.tog.on{background:var(--acc)}.tog.on::after{inset-inline-start:25px}
+.sec-t{font-size:13px;color:var(--mu);font-weight:800;margin:14px 4px 8px}
+#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:86%;text-align:center;box-shadow:0 12px 24px -10px #000}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#kb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:auto;padding:4px 2px 6px;direction:rtl}
+#kb .tl{height:58px;border:0;border-radius:16px;background:var(--cell);color:var(--cellink);font-family:'Amiri',serif;font-size:26px;font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 16%,transparent),0 10px 18px -12px #000;padding:0;transition:opacity .2s,transform .12s}
+#kb .tl:active{transform:translateY(2px)}
+#kb .tl:disabled{opacity:.25;box-shadow:none;transform:none}
+#kb .tl.used{visibility:hidden}
+
+/* ===== واجهة البداية: سماء ليلية ===== */
+#start>*{position:relative;z-index:1}
+#sky{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
+#start .logo span{background:#ffffff14;border:1px solid #ffffff2a;backdrop-filter:blur(8px);color:#ffd27a;box-shadow:0 0 28px #ffd27a40,inset 0 0 14px #ffffff10}
+#start .st-title{color:#fff;text-shadow:0 0 30px #42e0b455}
+#start .st-title span{color:#ffd27a}
+#start .st-sub{color:#c9d3f0}
+#start .st-prog{color:#a9b6dd}
+#start .btn.gold{box-shadow:0 0 34px #ffd27a77,0 8px 0 #b38a2e;border-color:transparent}
+
+/* ===== تجاوب مع كل الأجهزة + حفظ مناطق الوصول (الحافة والشق والشريط السفلي) ===== */
+html,body{height:100%;width:100%;margin:0}
+body{min-height:100vh;min-height:100dvh;overflow:hidden}
+#app{height:100vh;height:100dvh;width:100%;max-width:460px;margin:0 auto}
+header{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#start{padding-top:max(24px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.tabs{margin-left:max(14px,env(safe-area-inset-left,0px));margin-right:max(14px,env(safe-area-inset-right,0px))}
+.st-title{font-size:clamp(34px,8vh,52px)}
+.st-sub{font-size:clamp(13px,2.2vh,15px)}
+.logo{gap:clamp(8px,1.6vh,12px)}
+.logo span{width:clamp(46px,8vh,64px);height:clamp(46px,8vh,64px);border-radius:clamp(16px,2.6vh,22px)}
+.logo span svg{width:clamp(26px,4.4vh,36px);height:clamp(26px,4.4vh,36px)}
+.q-ico{width:clamp(58px,10vh,80px);height:clamp(58px,10vh,80px)}
+.clue{font-size:clamp(17px,2.8vh,22px);min-height:clamp(58px,10vh,84px);padding:clamp(10px,2vh,16px)}
+#boxes{gap:clamp(4px,1vh,7px);margin-bottom:clamp(8px,1.6vh,14px)}
+#kb{gap:clamp(5px,1vh,8px);padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+#kb .tl{height:clamp(42px,7.5vh,62px);font-size:clamp(20px,3.6vh,28px);border-radius:clamp(12px,2vh,16px)}
+.acts{margin-bottom:clamp(6px,1.2vh,12px)}
+.chap{padding:clamp(12px,2vh,16px)}
+.rooms{gap:clamp(5px,1vh,8px)}
+.ch-ico{width:clamp(44px,7vh,52px);height:clamp(44px,7vh,52px)}
+.card{padding:clamp(12px,2vh,16px)}
+.bigav{width:clamp(96px,16vh,118px);height:clamp(96px,16vh,118px)}
+#toast{bottom:calc(clamp(84px,14vh,110px) + env(safe-area-inset-bottom,0px));max-width:calc(100% - 40px)}
+@media (max-height:600px){.view{padding-top:2px}.clue{min-height:0}.st-sub{display:none}}
+@media (min-width:600px){#app{border-inline:1px solid #ffffff14;box-shadow:0 0 60px #0006}}
+
+/* ===== شاشة الافتتاح ===== */
+#splash{justify-content:center;align-items:center;text-align:center;gap:26px;background:radial-gradient(circle at 50% 30%,#2a4f8c 0,#16305f 45%,#0b1a38 100%);color:#fff;cursor:pointer}
+.sp-ic{width:clamp(96px,18vh,132px);height:auto;border-radius:24%;box-shadow:0 14px 40px #0008;animation:spIn 1s cubic-bezier(.2,.8,.2,1) both}
+.sp-banner{font-family:'Amiri','Cairo',serif;font-weight:700;font-size:clamp(40px,9vh,62px);line-height:1.4;padding:10px 46px;border-radius:999px;color:#1b2b4f;background:linear-gradient(90deg,#c9963c,#f7dc8a 30%,#fff1c0 50%,#f7dc8a 70%,#c9963c);box-shadow:0 10px 30px #0008,inset 0 2px 0 #fff8;animation:spIn 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+.sp-tap{margin:0;font-size:13px;color:#cfdcf5;opacity:.75;animation:spIn 1.4s .6s both}
+@keyframes spIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+
+.home-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);padding:0;display:grid;place-items:center;box-shadow:var(--sh);flex:none}
+.home-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home-btn:active{transform:scale(.94)}
+
+/* ===== سماء ليلية لواجهة البداية (تعمل على كل المتصفحات) ===== */
+body.night{background:linear-gradient(180deg,#02030b 0%,#060a1f 55%,#0a1230 100%)!important}
+#start{background-color:#060a1f!important;background-image:radial-gradient(ellipse at 50% 120%,#1b2a5a66,transparent 60%),linear-gradient(180deg,#02030b 0%,#060a1f 55%,#0a1230 100%)!important;color:#f4f6ff!important}
+#splash{background-color:#0b1a38}
+#sky{display:block}
+
+.tier-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:12px 2px 8px}
+.tier-h:first-of-type{margin-top:4px}
+.tier-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rooms5{grid-template-columns:repeat(5,1fr)}
+</style>
+</head>
+<body class="pal-ivory">
+<div id="app">
+ <header id="top" hidden>
+  <button id="homeBtn" class="home-btn" aria-label="الرجوع إلى الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 10v9.5h4.2v-5.4h3.6v5.4H18V10"/></svg></button>
+  <button id="me" aria-label="الملف الشخصي"></button>
+  <div class="who"><b id="nameTxt"></b><small id="lvlTxt"></small></div>
+  <div class="coins" id="coins"></div>
+ </header>
+
+ <section class="view" id="splash">
+  <img class="sp-ic" src="icon-192.png" alt="">
+  <div class="sp-banner">بحر الحروف</div>
+  <p class="sp-tap">اضغط للمتابعة</p>
+ </section>
+ <section class="view" id="start">
+  <canvas id="sky"></canvas>
+  <div class="logo" id="logo"></div>
+  <div class="st-title">بحر <span>الحروف</span></div>
+  <p class="st-sub">رحلة في بحر الحروف والكلمات والتاريخ</p>
+  <button class="btn gold big" id="goStart">▶ ابدأ الرحلة</button>
+ </section>
+
+ <section class="view" id="hub"><div id="chapters"></div></section>
+
+ <section class="view" id="room">
+  <div class="q-hero"><div class="q-ico" id="qIco"></div><div class="q-name" id="qName"></div></div>
+  <div class="clue" id="clue"></div>
+  <div id="boxes"></div>
+  <div class="acts"><button class="btn gold" id="hintBtn">💡 تلميح</button><button class="btn" id="clr">↺ مسح</button></div>
+  <div class="kb" id="kb"></div>
+ </section>
+
+ <section class="view" id="shop">
+  <div class="sec-t">المساعدات</div>
+  <div id="shopList"></div>
+ </section>
+
+ <section class="view" id="profile">
+  <div class="card" style="text-align:center">
+   <div class="bigav" id="bigAv" title="اضغط لتغيير الصورة"></div>
+   <div class="presets" id="presets"></div>
+   <div class="grid2" style="margin:10px 0"><button class="btn" id="pickImg">📷 صورة من جهازي</button><button class="btn" id="resetAv">↺ الافتراضية</button></div>
+   <input class="nm" id="nameInput" maxlength="16" placeholder="اسمك">
+   <input type="file" id="fileIn" accept="image/*" hidden>
+  </div>
+  <div class="sec-t">إحصائياتك</div>
+  <div class="grid2" id="stats"></div>
+ </section>
+
+ <section class="view" id="settings">
+  <div class="sec-t">الألوان</div>
+  <div class="card"><div class="pals" id="pals"></div></div>
+  <div class="sec-t">التفضيلات</div>
+  <div class="card">
+   <div class="item" style="margin:0 0 10px;box-shadow:none;border:0;padding:0"><div class="tx"><b>المؤثرات الصوتية</b></div><button class="tog" id="sndTog" aria-label="الصوت"></button></div>
+  </div>
+  <div class="sec-t">البيانات</div>
+  <div class="card"><button class="btn" id="resetBtn" style="width:100%">🗑️ مسح كل التقدم</button></div>
+ </section>
+
+ <nav class="tabs" id="tabs"></nav>
+</div>
+<div id="toast"></div>
+
+<script>
+const ICONS=["<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 10h22v26a4 4 0 0 1-4 4H14\"/><path d=\"M14 10a4 4 0 0 0-4 4v2h4\"/><path d=\"M20 18h10M20 24h10M20 30h7\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 40h32M10 36h28M12 18h24M16 18v18M24 18v18M32 18v18M10 14l14-8 14 8z\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"16\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\"/><path d=\"M8 24h32M10 16h28M10 32h28\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 6h10M21 6v12l-9 17a3 3 0 0 0 2.6 4.5h19.8A3 3 0 0 0 36 35L27 18V6\"/><path d=\"M15 30h18\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"17\" r=\"7\"/><path d=\"M10 40c1.5-7 7-10 14-10s12.5 3 14 10\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"14\" width=\"20\" height=\"20\" rx=\"3\"/><rect x=\"20\" y=\"20\" width=\"8\" height=\"8\"/><path d=\"M20 8v6M28 8v6M20 34v6M28 34v6M8 20h6M8 28h6M34 20h6M34 28h6\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 8v32M14 40h20M10 14h28\"/><path d=\"M10 14l-5 12h10zM38 14l-5 12h10z\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"16\"/><path d=\"M19 19a5 5 0 1 1 7 4.6c-1.4.6-2 1.6-2 3V28M24 34h.01\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"24\" r=\"16\"/><path d=\"M24 14l7 5-3 8h-8l-3-8z\"/><path d=\"M24 8v6M17 19l-7-3M31 19l7-3M21 27l-4 7M27 27l4 7\"/></svg>", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 40V8\"/><path d=\"M12 9h24l-5 6 5 6H12\"/></svg>"];
+const TAB_ICONS={
+ hub:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13M15 6.5v13"/>',
+ shop:'<path d="M4.5 8.5h15l-1.2 11.5H5.7z"/><path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7"/>',
+ profile:'<circle cx="12" cy="8.2" r="3.9"/><path d="M4.5 20.8c1.3-3.9 4.1-5.8 7.5-5.8s6.2 1.9 7.5 5.8"/>',
+ settings:'<circle cx="12" cy="12" r="8.6" stroke-width="3.2" stroke-dasharray="2.2 2.5"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2"/>'
+};
+const ico=(p)=>'<span class="ico"><svg viewBox="0 0 24 24">'+p+'</svg></span>';
+const AVATARS={
+ moon:'<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#6d4bff"/><path d="M58 20a30 30 0 1 0 22 52 24 24 0 1 1-22-52z" fill="#ffd166"/></svg>',
+ sea:'<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0ea5e9"/><polygon points="50,18 60,41 85,43 66,59 72,84 50,70 28,84 34,59 15,43 40,41" fill="#fff7d6"/></svg>',
+ leaf:'<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#22c55e"/><path d="M28 74C26 40 50 24 76 26c2 30-14 50-48 48z" fill="#d9f99d"/></svg>',
+ gem:'<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#a855f7"/><polygon points="50,20 74,40 66,78 34,78 26,40" fill="#e0f2fe"/></svg>'
+};
+const PALS=[['pal-ivory','عاجي','#f6f1e3','#2a9d8f'],['pal-night','ليلي','#0c1f1e','#42e0b4'],['pal-plum','بنفسجي','#1d1330','#b388ff']];
+const SHOP=[
+ {id:'pack',icon:'<path d="M9 17.5h6M10 20.8h4"/><path d="M12 3.2a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v.7h5.4v-.7c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.2z"/>',title:'حزمة 5 تلميحات',sub:'تُستعمل عند الحاجة',price:40,qty:5},
+ {id:'one',icon:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/>',title:'تلميح واحد',sub:'يكشف حرفاً في الغرفة',price:10,qty:1},
+];
+const GIFT={coins:50,hours:24};
+const FALLBACK=[{"id": "proverbs", "name": "أمثال", "icon": 0, "words": [{"word": "العزم", "clue": "على قدر أهل ___ تأتي العزائم"}, {"word": "اللبن", "clue": "الصيف ضيعت ___"}, {"word": "جد", "clue": "من ___ وجد"}, {"word": "الجار", "clue": "___ قبل الدار"}, {"word": "ضارة", "clue": "رب ___ نافعة"}, {"word": "السكوت", "clue": "الكلام من فضة و___ من ذهب"}, {"word": "تصفق", "clue": "اليد الواحدة لا ___"}, {"word": "القرد", "clue": "___ في عين أمه غزال"}, {"word": "قصير", "clue": "حبل الكذب ___"}, {"word": "شاب", "clue": "من شب على شيء ___ عليه"}, {"word": "ظفرك", "clue": "ما حك جلدك مثل ___"}, {"word": "السيف", "clue": "الوقت كالـ___"}, {"word": "قنطار", "clue": "درهم وقاية خير من ___ علاج"}, {"word": "مقام", "clue": "لكل ___ مقال"}, {"word": "بركة", "clue": "الحركة ___"}, {"word": "عاقل", "clue": "عدو ___ خير من صديق جاهل"}, {"word": "ممنوع", "clue": "كل ___ مرغوب"}, {"word": "الضيق", "clue": "الصديق وقت ___"}, {"word": "النقش", "clue": "العلم في الصغر كالـ___ على الحجر"}, {"word": "العسر", "clue": "بعد ___ يسر"}, {"word": "سهر", "clue": "من طلب العلا ___ الليالي"}, {"word": "الفرج", "clue": "الصبر مفتاح ___"}, {"word": "الحصى", "clue": "الجبال من ___"}, {"word": "حصد", "clue": "ومن زرع ___"}, {"word": "قوة", "clue": "في الاتحاد ___"}, {"word": "يدرك", "clue": "ما كل ما يُتمنى ___"}, {"word": "أمك", "clue": "رب أخ لك لم تلده ___"}, {"word": "الاختراع", "clue": "الحاجة أم ___"}, {"word": "العين", "clue": "___ حق"}, {"word": "لسانه", "clue": "المرء بأصغريه قلبه و___"}]}, {"id": "history", "name": "تاريخ", "icon": 1, "words": [{"word": "فرعون", "clue": "لقب حكام مصر القديمة"}, {"word": "الهرم", "clue": "أشهر بناء في الجيزة"}, {"word": "حطين", "clue": "معركة انتصر فيها صلاح الدين عام 1187"}, {"word": "بغداد", "clue": "عاصمة الخلافة العباسية"}, {"word": "قرطبة", "clue": "عاصمة الأندلس في عصرها الذهبي"}, {"word": "حجاز", "clue": "إقليم يضم مكة والمدينة"}, {"word": "عباس", "clue": "اسم الجد الذي نُسبت إليه الدولة العباسية"}, {"word": "حملة", "clue": "حملة فرنسية على مصر عام 1798"}, {"word": "سومر", "clue": "أقدم الحضارات في بلاد الرافدين"}, {"word": "بابل", "clue": "مدينة حمورابي وقوانينه"}, {"word": "زنوبيا", "clue": "ملكة تدمر"}, {"word": "قيصر", "clue": "لقب إمبراطور روماني"}, {"word": "ساسان", "clue": "أسرة حكمت فارس قبل الإسلام"}, {"word": "تدمر", "clue": "مدينة صحراوية أثرية في سوريا"}, {"word": "مملوك", "clue": "لقب من حكموا مصر بعد الأيوبيين"}, {"word": "الحكمة", "clue": "بيت ___"}, {"word": "القادسية", "clue": "معركة فاصلة بين المسلمين والفرس"}, {"word": "اليرموك", "clue": "معركة حاسمة ضد الروم عام 636"}, {"word": "بدر", "clue": "أول غزوة كبرى للمسلمين"}, {"word": "أحد", "clue": "غزوة وقعت قرب جبل يحمل اسمها"}, {"word": "مكة", "clue": "فُتحت في العام الثامن للهجرة"}, {"word": "الأندلس", "clue": "بلاد عربية في جنوب أوروبا"}, {"word": "الأيوبيون", "clue": "الأسرة التي أسسها صلاح الدين"}, {"word": "الفاطميون", "clue": "الدولة التي بنت القاهرة"}, {"word": "العثمانيون", "clue": "دولة حكمت أجزاء واسعة من العالم العربي قروناً"}, {"word": "نينوى", "clue": "مدينة آشورية قديمة على نهر دجلة"}, {"word": "الفراعنة", "clue": "سكان مصر القدماء"}, {"word": "أوروبا", "clue": "قارة عاشت عصر النهضة"}, {"word": "الفتح", "clue": "فتح القدس في عهد عمر"}, {"word": "عاد", "clue": "قوم نبي الله هود"}]}, {"id": "geography", "name": "جغرافيا", "icon": 2, "words": [{"word": "نيل", "clue": "أطول أنهار العالم"}, {"word": "صحراء", "clue": "أكبر صحراء حارة في العالم"}, {"word": "جبل", "clue": "ارتفاع طبيعي شديد الانحدار"}, {"word": "طوكيو", "clue": "عاصمة اليابان"}, {"word": "ليما", "clue": "عاصمة بيرو"}, {"word": "مراكش", "clue": "مدينة مغربية تُلقب بالحمراء"}, {"word": "تبت", "clue": "هضبة في آسيا تُلقب بسقف العالم"}, {"word": "جزيرة", "clue": "يحيط بها الماء من كل جهة"}, {"word": "واحة", "clue": "بقعة خضراء وسط الصحراء"}, {"word": "خليج", "clue": "جزء من البحر يدخل إلى اليابسة"}, {"word": "قارة", "clue": "أكبر تقسيم لليابسة"}, {"word": "مضيق", "clue": "ممر مائي ضيق يصل بين بحرين"}, {"word": "سهل", "clue": "أرض منبسطة"}, {"word": "هرمز", "clue": "مضيق يربط الخليج بالمحيط"}, {"word": "ميت", "clue": "اسم البحر الذي لا يعيش فيه كائن"}, {"word": "نهر", "clue": "مجرى مائي عذب"}, {"word": "بركان", "clue": "جبل ينفث الحمم"}, {"word": "الأمازون", "clue": "أكبر أنهار العالم حجماً"}, {"word": "الأطلسي", "clue": "محيط يفصل أمريكا عن أوروبا وإفريقيا"}, {"word": "الهادئ", "clue": "أكبر المحيطات مساحة"}, {"word": "الأردن", "clue": "دولة عاصمتها عمّان"}, {"word": "الجزائر", "clue": "أكبر دولة عربية مساحة"}, {"word": "إفريقيا", "clue": "ثاني أكبر قارات العالم"}, {"word": "آسيا", "clue": "أكبر قارات العالم"}, {"word": "أستراليا", "clue": "قارة تقع بين المحيطين الهندي والهادئ"}, {"word": "الفرات", "clue": "نهر يمر بسوريا والعراق"}, {"word": "دجلة", "clue": "نهر يمر ببغداد"}, {"word": "الهيمالايا", "clue": "أعلى سلسلة جبال في العالم"}, {"word": "أنديز", "clue": "سلسلة جبال في أمريكا الجنوبية"}, {"word": "الأحمر", "clue": "بحر يفصل إفريقيا عن شبه الجزيرة العربية"}]}, {"id": "science", "name": "علوم", "icon": 3, "words": [{"word": "ذرة", "clue": "أصغر جزء في العنصر"}, {"word": "خلية", "clue": "الوحدة الأساسية للحياة"}, {"word": "نبات", "clue": "كائن حي يصنع غذاءه بالبناء الضوئي"}, {"word": "جاذبية", "clue": "قوة تجذب الأجسام نحو الأرض"}, {"word": "حرارة", "clue": "شكل من أشكال الطاقة"}, {"word": "طاقة", "clue": "القدرة على إحداث الحركة أو التغيير"}, {"word": "قوة", "clue": "ما يسبب حركة الجسم أو تغيّر شكله"}, {"word": "ضوء", "clue": "ما نرى به الأشياء"}, {"word": "بروتين", "clue": "جزيء ضروري لبناء الجسم"}, {"word": "فيروس", "clue": "كائن دقيق يتكاثر داخل الخلية"}, {"word": "عنصر", "clue": "مادة نقية لا تتجزأ كيميائياً"}, {"word": "حمض", "clue": "مادة تتفاعل مع القلويات"}, {"word": "كتلة", "clue": "مقدار المادة في الجسم"}, {"word": "مطر", "clue": "ماء يسقط من السحاب"}, {"word": "ذوبان", "clue": "تحول المادة من الصلب إلى السائل"}, {"word": "نجم", "clue": "جرم سماوي مضيء يحرق الهيدروجين"}, {"word": "كوكب", "clue": "جرم يدور حول نجم"}, {"word": "قمر", "clue": "جرم يدور حول كوكب"}, {"word": "جين", "clue": "وحدة الوراثة في الخلية"}, {"word": "وراثة", "clue": "انتقال الصفات من الآباء إلى الأبناء"}, {"word": "تفاعل", "clue": "تغير تحدثه المواد عند اختلاطها"}, {"word": "عدسة", "clue": "قطعة زجاجية تكبّر الصور"}, {"word": "نواة", "clue": "مركز الخلية"}, {"word": "المغناطيس", "clue": "يجذب الحديد والنيكل"}, {"word": "الكهرباء", "clue": "تدفق الشحنات في الموصلات"}, {"word": "الأوكسجين", "clue": "غاز تحتاجه الكائنات لتتنفس"}, {"word": "الإلكترون", "clue": "جسيم سالب الشحنة في الذرة"}, {"word": "البلورة", "clue": "مادة صلبة ذات شكل هندسي منتظم"}, {"word": "الخلايا", "clue": "وحدات بناء الكائن الحي"}, {"word": "الأيض", "clue": "مجموع التفاعلات الكيميائية في الجسم"}]}, {"id": "historical-figures", "name": "شخصيات تاريخية", "icon": 4, "words": [{"word": "صلاح", "clue": "لقب القائد الذي حرر بيت المقدس"}, {"word": "خالد", "clue": "سيف الله المسلول"}, {"word": "طارق", "clue": "فاتح الأندلس"}, {"word": "سينا", "clue": "طبيب وفيلسوف عربي صاحب القانون"}, {"word": "رازي", "clue": "طبيب عربي من مؤلفاته الحاوي"}, {"word": "رمسيس", "clue": "فرعون بنى معبد أبو سمبل"}, {"word": "بيكاسو", "clue": "رسام إسباني من رواد التكعيبية"}, {"word": "ماركس", "clue": "فيلسوف ألماني صاحب رأس المال"}, {"word": "غاندي", "clue": "زعيم هندي قاد المقاومة السلمية"}, {"word": "مانديلا", "clue": "زعيم جنوب إفريقي ناضل ضد الفصل العنصري"}, {"word": "جابر", "clue": "عالم عربي يُلقب بأبي الكيمياء"}, {"word": "الكندي", "clue": "فيلسوف العرب"}, {"word": "بطوطة", "clue": "رحالة مغربي جاب العالم الإسلامي"}, {"word": "خلدون", "clue": "مؤسس علم الاجتماع"}, {"word": "رشد", "clue": "فيلسوف قرطبي شرح أرسطو"}, {"word": "عمر", "clue": "ثاني الخلفاء الراشدين"}, {"word": "الهيثم", "clue": "عالم بصريات عربي صاحب كتاب المناظر"}, {"word": "الفارابي", "clue": "فيلسوف عربي لُقّب بالمعلم الثاني"}, {"word": "النفيس", "clue": "اكتشف الدورة الدموية الصغرى"}, {"word": "الزهراوي", "clue": "جراح عربي لُقّب بأبي الجراحة"}, {"word": "الأيوبي", "clue": "مؤسس الدولة الأيوبية"}, {"word": "المعتصم", "clue": "خليفة عباسي بنى مدينة سامراء"}, {"word": "هارون", "clue": "خليفة عباسي اشتهر في ألف ليلة وليلة"}, {"word": "المأمون", "clue": "خليفة عباسي أنشأ بيت الحكمة"}, {"word": "أديسون", "clue": "مخترع المصباح الكهربائي"}, {"word": "نيوتن", "clue": "عالم إنجليزي صاغ قوانين الحركة والجاذبية"}, {"word": "أينشتاين", "clue": "صاحب نظرية النسبية"}, {"word": "كوبرنيكوس", "clue": "أول من قال إن الأرض تدور حول الشمس"}, {"word": "غاليليو", "clue": "عالم إيطالي دافع عن مركزية الشمس"}, {"word": "أرسطو", "clue": "فيلسوف يوناني معلّم الإسكندر"}]}, {"id": "technology", "name": "تكنولوجيا", "icon": 5, "words": [{"word": "حاسوب", "clue": "جهاز إلكتروني يعالج البيانات"}, {"word": "برمجة", "clue": "كتابة تعليمات يفهمها الجهاز"}, {"word": "شبكة", "clue": "ربط أجهزة ببعضها"}, {"word": "شاشة", "clue": "سطح يعرض الصور والنصوص"}, {"word": "بطارية", "clue": "مصدر تخزين الطاقة للأجهزة"}, {"word": "ذكاء", "clue": "قدرة الآلة على التعلم والتفكير"}, {"word": "روبوت", "clue": "آلة تنفذ المهام آلياً"}, {"word": "قرص", "clue": "وسيلة تخزين صلبة للبيانات"}, {"word": "ماوس", "clue": "أداة تحريك المؤشر"}, {"word": "لوحة", "clue": "تحتوي على الأزرار للكتابة"}, {"word": "هاتف", "clue": "جهاز اتصال محمول"}, {"word": "رقمي", "clue": "نظام يعتمد على الأرقام الثنائية"}, {"word": "بيانات", "clue": "معلومات تُعالج بالحاسوب"}, {"word": "تطبيق", "clue": "برنامج يعمل على الهاتف"}, {"word": "تحميل", "clue": "نقل ملف من الإنترنت إلى الجهاز"}, {"word": "ليزر", "clue": "شعاع ضوئي شديد التركيز"}, {"word": "كابل", "clue": "سلك لنقل البيانات"}, {"word": "سحابة", "clue": "تخزين عن بعد عبر الإنترنت"}, {"word": "متصفح", "clue": "برنامج لتصفح المواقع"}, {"word": "ترميز", "clue": "تحويل النص إلى رموز"}, {"word": "الإنترنت", "clue": "شبكة عالمية تربط الحواسيب"}, {"word": "الكمبيوتر", "clue": "جهاز يعالج البيانات ويخزنها"}, {"word": "المعالج", "clue": "العقل المدبر للحاسوب"}, {"word": "الذاكرة", "clue": "مكان تخزين المعلومات في الجهاز"}, {"word": "الطابعة", "clue": "جهاز يحوّل الملفات إلى ورق"}, {"word": "الماسح", "clue": "جهاز ينسخ الصور الورقية إلى ملف رقمي"}, {"word": "الواجهة", "clue": "ما يتعامل معه المستخدم في البرنامج"}, {"word": "الخوادم", "clue": "أجهزة تقدم الخدمات عبر الشبكة"}, {"word": "الروبوتات", "clue": "آلات تنفذ مهام بشكل ذاتي"}, {"word": "الخوارزمية", "clue": "تسلسل خطوات محددة لحل مشكلة"}]}, {"id": "politics", "name": "علوم سياسية", "icon": 6, "words": [{"word": "دستور", "clue": "الوثيقة الأساسية التي تنظم الحكم"}, {"word": "برلمان", "clue": "مجلس منتخب يشرع القوانين"}, {"word": "حكم", "clue": "ممارسة السلطة في الدولة"}, {"word": "وزير", "clue": "عضو في الحكومة يتولى قطاعاً"}, {"word": "سفير", "clue": "ممثل الدولة لدى دولة أخرى"}, {"word": "قانون", "clue": "قاعدة ملزمة تنظم سلوك الناس"}, {"word": "انتخاب", "clue": "اختيار الممثلين بالتصويت"}, {"word": "حزب", "clue": "تنظيم سياسي له برنامج محدد"}, {"word": "معاهدة", "clue": "اتفاق رسمي بين دولتين"}, {"word": "حياد", "clue": "عدم الانحياز لأي طرف"}, {"word": "قضاء", "clue": "السلطة التي تفصل بين الناس"}, {"word": "سيادة", "clue": "حق الدولة في إدارة شؤونها"}, {"word": "ميثاق", "clue": "عهد أو اتفاق بين أطراف"}, {"word": "تشريع", "clue": "وضع القوانين"}, {"word": "ولاية", "clue": "نطاق حكم أو تفويض"}, {"word": "لجنة", "clue": "مجموعة مكلفة بمهمة محددة"}, {"word": "عدالة", "clue": "إعطاء كل ذي حق حقه"}, {"word": "مواطن", "clue": "فرد ينتمي إلى دولة"}, {"word": "رئيس", "clue": "الحاكم الأعلى في الجمهورية"}, {"word": "نقابة", "clue": "تنظيم يدافع عن حقوق العمال"}, {"word": "الحرية", "clue": "حق الإنسان في اختيار أفعاله بلا إكراه"}, {"word": "الشورى", "clue": "مبدأ تشاور الحاكم مع الناس"}, {"word": "الإرهاب", "clue": "عنف يستهدف المدنيين لتحقيق أهداف سياسية"}, {"word": "المتحدة", "clue": "منظمة دولية مقرها نيويورك"}, {"word": "المجلس", "clue": "هيئة منتخبة تتخذ القرار"}, {"word": "الاستفتاء", "clue": "تصويت شعبي على قضية عامة"}, {"word": "الوزارة", "clue": "مجموعة الوزراء في الحكومة"}, {"word": "الرئاسة", "clue": "منصب أعلى سلطة تنفيذية"}, {"word": "الأحزاب", "clue": "جماعات سياسية تتنافس على الحكم"}, {"word": "السياسة", "clue": "فن إدارة شؤون الدولة والمجتمع"}]}, {"id": "general-knowledge", "name": "معلومات عامة", "icon": 7, "words": [{"word": "ذهب", "clue": "معدن أصفر ثمين"}, {"word": "عسل", "clue": "ينتجه النحل"}, {"word": "قطار", "clue": "وسيلة نقل تسير على سكة حديد"}, {"word": "شمس", "clue": "نجم مركز النظام الشمسي"}, {"word": "قمح", "clue": "من أهم محاصيل الحبوب"}, {"word": "ساعة", "clue": "جهاز يقيس الوقت"}, {"word": "بحر", "clue": "مسطح مائي مالح كبير"}, {"word": "عين", "clue": "عضو الإبصار"}, {"word": "قلب", "clue": "عضو يضخ الدم"}, {"word": "زرافة", "clue": "أطول حيوان في العالم"}, {"word": "تفاح", "clue": "فاكهة تنمو على شجرة"}, {"word": "مكتبة", "clue": "مكان تُحفظ فيه الكتب"}, {"word": "مدرسة", "clue": "مكان التعليم للطلاب"}, {"word": "كرسي", "clue": "قطعة أثاث للجلوس"}, {"word": "صحيفة", "clue": "مطبوعة يومية للأخبار"}, {"word": "طبيب", "clue": "يعالج المرضى"}, {"word": "سفينة", "clue": "وسيلة نقل بحرية كبيرة"}, {"word": "كتاب", "clue": "مجموعة أوراق مطبوعة"}, {"word": "مطار", "clue": "مكان إقلاع الطائرات"}, {"word": "الماء", "clue": "السائل الذي لا يستغني عنه الكائن الحي"}, {"word": "الهواء", "clue": "خليط الغازات الذي نتنفسه"}, {"word": "الغيوم", "clue": "تكاثف بخار الماء في الجو"}, {"word": "الإبرة", "clue": "أداة للخياطة"}, {"word": "الملعب", "clue": "مكان تُقام فيه المباريات"}, {"word": "الحديقة", "clue": "مساحة خضراء للتنزه"}, {"word": "الأسرة", "clue": "أفراد البيت الواحد"}, {"word": "النوم", "clue": "حاجة الجسم للراحة ليلاً"}, {"word": "الفطور", "clue": "أول وجبة في اليوم"}, {"word": "المطبخ", "clue": "مكان إعداد الطعام في البيت"}, {"word": "الحافلة", "clue": "وسيلة نقل جماعية في المدينة"}]}, {"id": "football", "name": "كرة القدم", "icon": 8, "words": [{"word": "ميسي", "clue": "نجم أرجنتيني فاز بالكرة الذهبية مرات عديدة"}, {"word": "بيليه", "clue": "أسطورة برازيلية فاز بثلاث كؤوس عالم"}, {"word": "زيدان", "clue": "لاعب فرنسي فاز بكأس العالم 1998"}, {"word": "كرويف", "clue": "لاعب هولندي ابتكر الكرة الشاملة"}, {"word": "بيكهام", "clue": "لاعب إنجليزي اشتهر بالتمرير الدقيق"}, {"word": "نيمار", "clue": "لاعب برازيلي موهوب في المراوغة"}, {"word": "صلاح", "clue": "لاعب مصري تألق مع ليفربول"}, {"word": "مبابي", "clue": "لاعب فرنسي سريع ومتألق"}, {"word": "هالاند", "clue": "مهاجم نرويجي يسجل بكثرة"}, {"word": "بوفون", "clue": "حارس مرمى إيطالي أسطوري"}, {"word": "كاكا", "clue": "لاعب برازيلي فاز بالكرة الذهبية عام 2007"}, {"word": "جيرارد", "clue": "قائد إنجليزي سابق لنادي ليفربول"}, {"word": "بوجبا", "clue": "لاعب فرنسي لعب في مانشستر يونايتد"}, {"word": "مدرب", "clue": "يقود الفريق من الخط الجانبي"}, {"word": "حارس", "clue": "لاعب يحرس المرمى ويصد الكرات"}, {"word": "مهاجم", "clue": "لاعب يسجل الأهداف في الغالب"}, {"word": "مدافع", "clue": "لاعب يمنع الخصم من التسجيل"}, {"word": "رونالدو", "clue": "لاعب برتغالي فاز بالكرة الذهبية"}, {"word": "رونالدينيو", "clue": "لاعب برازيلي ساحر فاز بالكرة الذهبية"}, {"word": "كانتونا", "clue": "مهاجم فرنسي سابق لمانشستر يونايتد"}, {"word": "بنزيما", "clue": "مهاجم فرنسي فاز بالكرة الذهبية 2022"}, {"word": "مودريتش", "clue": "لاعب كرواتي فاز بالكرة الذهبية 2018"}, {"word": "مارادونا", "clue": "أسطورة أرجنتينية أحرز كأس العالم 1986"}, {"word": "بيكيه", "clue": "مدافع إسباني لعب لبرشلونة"}, {"word": "إنييستا", "clue": "لاعب إسباني صانع ألعاب لبرشلونة"}, {"word": "تشافي", "clue": "لاعب إسباني قاد وسط برشلونة"}, {"word": "النجم", "clue": "لقب يطلق على اللاعب المتألق"}, {"word": "الحكم", "clue": "من يطبق قوانين المباراة"}, {"word": "الأهلي", "clue": "نادٍ كروي قاهري عريق"}, {"word": "الزمالك", "clue": "نادٍ كروي قاهري آخر"}]}, {"id": "countries", "name": "دول وعواصم", "icon": 9, "words": [{"word": "مصر", "clue": "عاصمتها القاهرة"}, {"word": "عمان", "clue": "عاصمتها مسقط"}, {"word": "تونس", "clue": "دولة شمال إفريقيا على ساحل المتوسط"}, {"word": "ليبيا", "clue": "عاصمتها طرابلس"}, {"word": "سوريا", "clue": "عاصمتها دمشق"}, {"word": "اليمن", "clue": "عاصمتها صنعاء"}, {"word": "الصين", "clue": "من أكثر دول العالم سكاناً"}, {"word": "الهند", "clue": "عاصمتها نيودلهي"}, {"word": "كوبا", "clue": "جزيرة كاريبية عاصمتها هافانا"}, {"word": "كينيا", "clue": "دولة شرق إفريقية تشتهر بالسفاري"}, {"word": "تركيا", "clue": "عاصمتها أنقرة"}, {"word": "قطر", "clue": "عاصمتها الدوحة"}, {"word": "العراق", "clue": "عاصمتها بغداد"}, {"word": "السعودية", "clue": "عاصمتها الرياض"}, {"word": "الكويت", "clue": "عاصمتها مدينة الكويت"}, {"word": "البحرين", "clue": "عاصمتها المنامة"}, {"word": "الإمارات", "clue": "عاصمتها أبوظبي"}, {"word": "المغرب", "clue": "عاصمتها الرباط"}, {"word": "لبنان", "clue": "عاصمتها بيروت"}, {"word": "السودان", "clue": "عاصمتها الخرطوم"}, {"word": "الصومال", "clue": "عاصمتها مقديشو"}, {"word": "موريتانيا", "clue": "عاصمتها نواكشوط"}, {"word": "جيبوتي", "clue": "دولة في القرن الإفريقي"}, {"word": "فرنسا", "clue": "عاصمتها باريس"}, {"word": "ألمانيا", "clue": "عاصمتها برلين"}, {"word": "إيطاليا", "clue": "عاصمتها روما"}, {"word": "اليابان", "clue": "عاصمتها طوكيو"}, {"word": "البرازيل", "clue": "عاصمتها برازيليا"}, {"word": "روسيا", "clue": "عاصمتها موسكو"}, {"word": "الأرجنتين", "clue": "عاصمتها بوينس آيرس"}]}];
+let DATA=FALLBACK;
+let S;
+try{S=Object.assign({coins:100,solved:{},name:'لاعب',av:'moon',pal:'pal-ivory',sound:1,inv:{h:0},gift:0},JSON.parse(localStorage.getItem('nur_v3')||'{}'))}catch(e){S={coins:100,solved:{},name:'لاعب',av:'moon',pal:'pal-ivory',sound:1,inv:{h:0},gift:0}}
+const save=()=>{try{localStorage.setItem('nur_v3',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+let R=null,tm=null,AC=null,cur='start';
+
+function tone(f,d){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2000)}
+const rid=(t,i)=>t+':'+i;
+const cnt=t=>DATA[t].words.filter((_,i)=>S.solved[rid(t,i)]).length;
+const total=()=>DATA.reduce((a,c)=>a+c.words.length,0);
+const solvedAll=()=>DATA.reduce((a,_,t)=>a+cnt(t),0);
+const chapOpen=t=>t===0||cnt(t-1)>=DATA[t-1].words.length/2;
+const roomOpen=(t,i)=>i===0||!!S.solved[rid(t,i-1)];
+
+function applyPal(){document.body.className=S.pal}
+function avHTML(){return S.avImg?'<img src="'+S.avImg+'" alt="">':AVATARS[S.av]||AVATARS.moon}
+function refreshHeader(){
+ $('#me').innerHTML=avHTML();$('#nameTxt').textContent=S.name||'لاعب';
+ $('#lvlTxt').textContent='';
+ $('#coins').textContent='🪙 '+S.coins;
+}
+function show(id){
+ cur=id;
+ document.body.classList.toggle('night',id==='start'||id==='splash');
+ setTimeout(()=>window.dispatchEvent(new Event('resize')),0);
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+ $('#top').hidden=id==='start'||id==='splash';
+ $('#tabs').hidden=!['hub','shop','profile','settings'].includes(id);
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+ refreshHeader();
+ if(id==='hub')renderHub();
+ if(id==='shop')renderShop();
+ if(id==='profile')renderProfile();
+ if(id==='settings')renderSettings();
+}
+function renderTabs(){
+ $('#tabs').innerHTML=[['hub','المراحل',TAB_ICONS.hub],['shop','المتجر',TAB_ICONS.shop],['profile','ملفي',TAB_ICONS.profile],['settings','الإعدادات',TAB_ICONS.settings]]
+  .map(([v,l,p])=>`<button data-v="${v}">${ico(p)}<span>${l}</span></button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+}
+function renderLogo(){$('#logo').innerHTML=[0,3,5,8].map(t=>'<span>'+ICONS[t%ICONS.length]+'</span>').join('')}
+function renderStart(){renderLogo()}
+
+function tierOf(i){return i<10?0:i<20?1:2}
+const TIERS=[{n:'سهل',c:'#2a9d8f'},{n:'متوسط',c:'#e9a23b'},{n:'صعب',c:'#d1495b'}];
+const DIFF_REWARD=[15,25,40];
+function renderHub(){
+ $('#chapters').innerHTML=DATA.map((th,t)=>{const n=th.words.length,d=cnt(t),open=chapOpen(t);
+  const tiers=[0,1,2].map(tr=>{const idx=th.words.map((_,i)=>i).filter(i=>tierOf(i)===tr);if(!idx.length)return '';
+   return `<div class="tier-h" style="color:${TIERS[tr].c}"><span class="tier-dot" style="background:${TIERS[tr].c}"></span>${TIERS[tr].n}</div>
+   <div class="rooms rooms5">${idx.map(i=>{const done=S.solved[rid(t,i)],ro=open&&roomOpen(t,i);
+     const c=done?'done':ro?'open':'lock';
+     return `<button class="room ${c}" data-t="${t}" data-i="${i}" ${ro||done?'':'disabled'} aria-label="غرفة ${i+1}">${done?'✓':ro?(i+1):'🔒'}</button>`}).join('')}</div>`}).join('');
+  return `<div class="chap ${open?'':'locked'}"><div class="ch-head"><div class="ch-ico">${ICONS[th.icon]||ICONS[t]}</div><div class="ch-txt"><b>${th.name}</b><small>${d} / ${n} غرفة</small><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></div></div>${tiers}</div>`}).join('');
+}
+function mulberry(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ALPHA=[...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'+'ةىءأإآؤئ'];
+function trayFor(t,i,word){
+ const key=rid(t,i);S.trays=S.trays||{};
+ if(S.trays[key])return S.trays[key];
+ let seed=0;for(const c of key)seed=(seed*31+c.charCodeAt(0))|0;
+ const rnd=mulberry(seed+7);
+ const pool=ALPHA.filter(c=>!word.includes(c));
+ const letters=[...word];
+ while(letters.length<10)letters.push(pool[rnd()*pool.length|0]);
+ for(let k=letters.length-1;k>0;k--){const j=rnd()*(k+1)|0;[letters[k],letters[j]]=[letters[j],letters[k]]}
+ S.trays[key]=letters;save();return letters;
+}
+function openRoom(t,i){
+ const w=DATA[t].words[i],letters=[...w.word],n=letters.length;
+ const tray=trayFor(t,i,w.word);
+ R={t,i,w:letters,clue:w.clue,tray,boxes:Array(n).fill(null),hint:Array(n).fill(false),pos:0,done:!!S.solved[rid(t,i)]};
+ if(R.done){R.boxes=letters.map(c=>tray.indexOf(c,0)>=0?tray.findIndex((x,j)=>x===c&&!R.boxes.includes(j)):null);R.pos=-1}
+ $('#qIco').innerHTML=ICONS[DATA[t].icon]||ICONS[t];
+ $('#qName').textContent=DATA[t].name+' · غرفة '+(i+1)+' من '+DATA[t].words.length+' · '+TIERS[tierOf(i)].n;
+ $('#clue').textContent=w.clue;
+ sizeBoxes();buildKb();drawBoxes();show('room');
+}
+function sizeBoxes(){
+ if(!R)return;const n=R.w.length,avail=Math.min(window.innerWidth,460)-Math.max(40,(window.visualViewport?0:0)+40),gap=6;
+ const bs=Math.max(28,Math.min(54,Math.floor((avail-gap*(n-1))/n)));
+ $('#boxes').style.setProperty('--bs',bs+'px');
+}
+function letterAt(k){return R.boxes[k]==null?'':R.tray[R.boxes[k]]}
+function drawBoxes(){
+ $('#boxes').innerHTML=R.w.map((_,k)=>{const c=['bx'];if(R.done)c.push('ok');else{if(k===R.pos)c.push('cur');if(R.hint[k])c.push('hint')}
+  return `<button class="${c.join(' ')}" data-k="${k}">${letterAt(k)}</button>`}).join('');
+ $('#hintBtn').disabled=R.done;$('#clr').disabled=R.done;
+ drawTray();
+}
+function drawTray(){
+ const used=new Set(R.boxes.filter(v=>v!=null));
+ document.querySelectorAll('#kb button').forEach((b,j)=>{b.disabled=R.done||used.has(j)||!!0;b.classList.toggle('used',used.has(j))});
+}
+function buildKb(){
+ if(!R)return;
+ const kb=$('#kb');kb.innerHTML='';
+ R.tray.forEach((c,j)=>{const b=document.createElement('button');b.className='tl';b.textContent=c;b.onclick=()=>placeTray(j);kb.appendChild(b)});
+}
+function nextFree(){for(let k=0;k<R.w.length;k++)if(R.boxes[k]==null&&!R.hint[k])return k;return -1}
+function placeTray(j){
+ if(!R||R.done)return;
+ if(R.boxes.includes(j))return;
+ let k=R.pos>=0&&R.boxes[R.pos]==null&&!R.hint[R.pos]?R.pos:nextFree();
+ if(k<0)return;
+ R.boxes[k]=j;tone(520,.05);
+ const nx=nextFree();R.pos=nx<0?k:nx;
+ drawBoxes();
+ if(R.boxes.every(v=>v!=null))check();
+}
+function typeCh(ch){
+ if(!R||R.done)return;
+ const j=R.tray.findIndex((c,jj)=>c===ch&&!R.boxes.includes(jj));
+ if(j>=0)placeTray(j);
+}
+function delCh(){
+ if(!R||R.done)return;
+ let k=R.pos>=0?R.pos:R.w.length;
+ for(let x=k-1;x>=0;x--){if(R.boxes[x]!=null&&!R.hint[x]){R.boxes[x]=null;R.pos=x;drawBoxes();return}}
+}
+function pick(k){if(!R||R.done||R.hint[k])return;if(R.boxes[k]!=null){R.boxes[k]=null}R.pos=k;drawBoxes()}
+function hint(){
+ if(!R||R.done)return;
+ const k=R.w.findIndex((c,x)=>letterAt(x)!==c);if(k<0)return;
+ if(S.inv.h>0)S.inv.h--;else if(S.coins>=10)S.coins-=10;else return toast('تحتاج تلميحاً أو 10 🪙 — اذهب إلى المتجر');
+ const want=R.w[k];
+ let j=R.tray.findIndex((c,jj)=>c===want&&!R.boxes.includes(jj));
+ if(j<0){j=R.tray.findIndex((c,jj)=>c===want)}
+ R.boxes[k]=j;R.hint[k]=true;save();tone(640,.1);
+ const nx=nextFree();R.pos=nx<0?k:nx;
+ drawBoxes();refreshHeader();
+ if(R.boxes.every(v=>v!=null))check();
+}
+function clr(){if(!R||R.done)return;R.boxes=R.boxes.map((v,k)=>R.hint[k]?v:null);R.pos=nextFree();if(R.pos<0)R.pos=0;drawBoxes()}
+function check(){
+ if(R.w.every((c,k)=>letterAt(k)===c)){
+  R.done=true;S.solved[rid(R.t,R.i)]=true;
+  const base=DIFF_REWARD[tierOf(R.i)];const reward=R.hint.some(Boolean)?Math.max(5,base-10):base;S.coins+=reward;save();
+  tone(880,.2);setTimeout(()=>tone(1047,.25),120);
+  drawBoxes();toast('أحسنت! +'+reward+' 🪙');
+  setTimeout(()=>show('hub'),1100);
+ }else{
+  $('#boxes').querySelectorAll('.bx').forEach(b=>b.classList.add('bad'));tone(160,.25);
+  setTimeout(()=>{R.boxes=R.boxes.map((v,k)=>R.hint[k]?v:null);R.pos=nextFree();if(R.pos<0)R.pos=0;drawBoxes();toast('حاول مرة أخرى')},650);
+ }
+}
+function renderShop(){
+ $('#shopList').innerHTML=SHOP.map((s,i)=>`<div class="item">${ico(s.icon)}<div class="tx"><b>${s.title}</b><small>${s.sub} · لديك: ${s.id==='pack'?S.inv.h:'—'}</small></div><button class="btn gold" data-buy="${i}">${s.price} 🪙</button></div>`).join('')+
+  `<div class="item">${ico('<rect x="3.5" y="8.5" width="17" height="12.5" rx="1.5"/><path d="M3 8.5h18v3H3z"/><path d="M12 8.5v12.5"/>')}<div class="tx"><b>هدية يومية</b><small>+${GIFT.coins} 🪙 كل ${GIFT.hours} ساعة</small></div><button class="btn" id="giftBtn">${canGift()?'استلم':'غداً'}</button></div>`;
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(+b.dataset.buy));
+ $('#giftBtn').onclick=gift;
+}
+const canGift=()=>Date.now()-(S.gift||0)>GIFT.hours*36e5;
+function gift(){if(!canGift())return;S.gift=Date.now();S.coins+=GIFT.coins;save();tone(880,.2);toast('🎁 +'+GIFT.coins+' 🪙');renderShop();refreshHeader()}
+function buy(i){const s=SHOP[i];if(S.coins<s.price)return toast('عملاتك غير كافية');S.coins-=s.price;if(s.id==='pack')S.inv.h+=s.qty;else S.inv.h+=s.qty;save();tone(700,.1);toast('تمت العملية ✓');renderShop();refreshHeader()}
+
+function renderProfile(){
+ $('#bigAv').innerHTML=avHTML();
+ $('#presets').innerHTML=Object.keys(AVATARS).map(k=>`<button data-av="${k}" class="${!S.avImg&&S.av===k?'on':''}" aria-label="${k}">${AVATARS[k]}</button>`).join('');
+ document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{S.av=b.dataset.av;S.avImg=null;save();renderProfile();refreshHeader()});
+ $('#nameInput').value=S.name||'';
+ $('#nameInput').oninput=e=>{S.name=e.target.value.slice(0,16)||'لاعب';save();refreshHeader()};
+ const stats=[[solvedAll(),'غرف محلولة'],[S.coins,'عملة'],[S.inv.h,'تلميح متاح'],[DATA.filter((_,t)=>cnt(t)===DATA[t].words.length).length,'فصول مكتملة']];
+ $('#stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
+}
+function upAvatar(file){
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const Sz=256,c=document.createElement('canvas');c.width=c.height=Sz;const g=c.getContext('2d');const m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Sz,Sz);S.avImg=c.toDataURL('image/jpeg',.88);save();renderProfile();refreshHeader();toast('تم تحديث الصورة')};im.src=r.result};r.readAsDataURL(file)
+}
+function renderSettings(){
+ $('#pals').innerHTML=PALS.map(([k,l,bg,ac])=>`<button data-pal="${k}" class="${S.pal===k?'on':''}" style="background:${bg};color:#fff"><span class="sw" style="background:${ac}"></span>${l}</button>`).join('');
+ document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.pal=b.dataset.pal;applyPal();save();renderSettings()});
+ const t=$('#sndTog');t.classList.toggle('on',!!S.sound);t.onclick=()=>{S.sound=S.sound?0:1;save();renderSettings()};
+ let armed=0;const rb=$('#resetBtn');rb.textContent='🗑️ مسح كل التقدم';
+ rb.onclick=()=>{if(!armed){armed=1;rb.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{armed=0;rb.textContent='🗑️ مسح كل التقدم'},3000);return}
+  S={coins:100,solved:{},name:S.name,av:S.av,avImg:null,pal:S.pal,sound:S.sound,inv:{h:0},gift:0};save();toast('تم مسح التقدم');show('hub')};
+}
+
+async function loadData(){
+ try{
+  const idx=await (await fetch('data/index.json')).json();
+  const parts=await Promise.all(idx.map(f=>fetch('data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()})));
+  if(parts.length)DATA=parts;
+ }catch(e){DATA=FALLBACK}
+}
+function wire(){
+ renderTabs();
+ $('#me').onclick=()=>show('profile');
+ $('#goStart').onclick=()=>show('hub');
+ $('#homeBtn').onclick=()=>show('start');
+ $('#hintBtn').onclick=hint;$('#clr').onclick=clr;
+ $('#chapters').addEventListener('click',e=>{const b=e.target.closest('.room');if(b&&!b.disabled)openRoom(+b.dataset.t,+b.dataset.i)});
+ $('#boxes').addEventListener('click',e=>{const b=e.target.closest('.bx');if(b)pick(+b.dataset.k)});
+ $('#pickImg').onclick=()=>$('#fileIn').click();
+ $('#fileIn').onchange=e=>{const f=e.target.files[0];if(f)upAvatar(f)};
+ $('#bigAv').onclick=()=>$('#fileIn').click();
+ $('#resetAv').onclick=()=>{S.avImg=null;save();renderProfile();refreshHeader()};
+ window.addEventListener('resize',sizeBoxes);
+ window.addEventListener('keydown',e=>{if(cur!=='room')return;if(e.key==='Backspace')delCh();else if(/^[\u0621-\u064A]$/.test(e.key))typeCh(e.key)});
+ applyPal();
+}
+(async()=>{wire();await loadData();renderStart();refreshHeader();show('splash');
+ const go2=()=>{if(cur==='splash')show('start')};
+ document.getElementById('splash').onclick=go2;
+ setTimeout(go2,2800);
+})();
+
+(function(){const c=document.getElementById('sky');if(!c)return;const x=c.getContext('2d');if(!x)return;
+let W,H,D,stars=[],shots=[],nextShot=0.8;
+function rs(){const r=c.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=c.width=Math.max(1,r.width*D);H=c.height=Math.max(1,r.height*D);
+ const n=Math.round(Math.min(160,Math.max(60,r.width*r.height/5000)));
+ stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.5+.4)*D,v:(Math.random()*.35+.08)*D*(Math.random()<.5?1:-1),p:Math.random()*6.28,s:.015+Math.random()*.03,c:Math.random()<.15?'#ffe7a3':'#ffffff'}))}
+function shot(){const sx=Math.random()*W*1.1,sy=-30*D,a=(Math.PI/180)*(58+Math.random()*16),sp=(10+Math.random()*6)*D;
+ shots.push({x:sx,y:sy,vx:-Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,max:110+Math.random()*70})}
+function f(){requestAnimationFrame(f);if(!document.getElementById('start').classList.contains('on')&&!document.getElementById('splash').classList.contains('on'))return;
+ x.clearRect(0,0,W,H);
+ for(const s of stars){s.p+=s.s;s.y+=s.v;if(s.y>H+6*D)s.y=-6*D;if(s.y<-6*D)s.y=H+6*D;
+  x.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,s.r,0,6.2832);x.fill()}
+ x.globalAlpha=1;
+ nextShot-=1/60;if(nextShot<=0){shot();nextShot=1.6+Math.random()*2.2}
+ shots=shots.filter(s=>{s.life++;s.x+=s.vx;s.y+=s.vy;const tx=s.x-s.vx*16,ty=s.y-s.vy*16;
+  const g=x.createLinearGradient(s.x,s.y,tx,ty);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#cfe6ff88');g.addColorStop(1,'#cfe6ff00');
+  x.strokeStyle=g;x.lineWidth=2.4*D;x.lineCap='round';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(tx,ty);x.stroke();
+  x.fillStyle='#ffffff';x.beginPath();x.arc(s.x,s.y,2*D,0,6.2832);x.fill();
+  return s.life<s.max&&s.y<H+40*D})}
+rs();addEventListener('resize',rs);requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
